@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sila için — Sessiz Bir Evren 🌌</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui}
+
+body{
+  background:radial-gradient(circle at center,#0a0f2e 0%,#040616 55%,#01020a 100%);
+  color:#eef1ff;
+}
+
+/* universe */
+.universe{position:absolute;inset:0;animation:drift 80s linear infinite alternate}
+@keyframes drift{to{transform:scale(1.05) translateY(-20px)}}
+
+/* stars */
+.star{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:white;opacity:.5;animation:twinkle 4s infinite
+}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* moon */
+.moon{
+  position:absolute;left:50%;top:22%;
+  transform:translateX(-50%);
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff,#e0e3ff 55%,#b0b7ff 75%);
+  box-shadow:0 0 70px rgba(190,200,255,.7);
+  cursor:pointer;
+  transition:box-shadow 1.2s ease;
+}
+.moon.pulse{
+  box-shadow:0 0 140px rgba(220,230,255,1);
+}
+
+/* orbit */
+.orbit{
+  position:absolute;left:50%;top:22%;
+  width:260px;height:260px;
+  transform:translateX(-50%);
+  animation:spin 20s linear infinite;
+  pointer-events:none;
+}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+
+.rocket{
+  position:absolute;top:-10px;left:50%;
+  transform:translateX(-50%) rotate(90deg);
+  font-size:22px;
+  filter:drop-shadow(0 0 6px rgba(255,255,255,.8));
+  pointer-events:auto;
+  cursor:pointer;
+}
+
+/* trail */
+.trail{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:rgba(255,200,220,.6);
+  pointer-events:none;
+  animation:fade 1.2s forwards;
+}
+@keyframes fade{to{opacity:0;transform:scale(.2)}}
+
+/* card */
+.card{
+  position:absolute;top:18%;left:50%;
+  transform:translateX(-50%);
+  width:min(90%,420px);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;
+  padding:26px 22px;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+
+.line{margin:14px 0;font-size:1.02rem;line-height:1.6}
+.apology{margin-top:18px;font-size:.88rem;opacity:.75;font-style:italic}
+
+footer{
+  position:absolute;bottom:16px;width:100%;
+  text-align:center;font-size:.75rem;opacity:.6
+}
+</style>
+</head>
+
+<body>
+
+<div class="universe" id="u"></div>
+
+<div class="card">
+  <div class="line">Burada iyi olmak zorunda değilsin.<br>Burası bilerek sakin.</div>
+  <div class="line">Seni tutmaya çalışmıyorum.<br>Sadece seninle aynı gökyüzünde kalıyorum.</div>
+  <div class="line">Uyuduğunda bile,<br>bu evren seni bırakmıyor.</div>
+  <div class="line">Eğer gece ağır gelirse,<br>ufka bak.</div>
+  <div class="apology">Bazen yanlış anlatıyorum…<br>ama gitmek istemiyorum.</div>
+</div>
+
+<div class="moon" id="moon"></div>
+
+<div class="orbit">
+  <div class="rocket" id="rocket">🚀</div>
+</div>
+
+<footer>Bu gökyüzü açıklama istemez • sadece kalır 🌌</footer>
+
+<script>
+const u=document.getElementById('u');
+for(let i=0;i<180;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.top=Math.random()*100+'%';
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*4+'s';
+  s.style.opacity=Math.random();
+  u.appendChild(s);
+}
+
+const moon=document.getElementById('moon');
+moon.addEventListener('click',()=>{
+  moon.classList.add('pulse');
+  setTimeout(()=>moon.classList.remove('pulse'),1200);
+});
+
+const rocket=document.getElementById('rocket');
+
+/* heart spark */
+rocket.addEventListener('click',e=>{
+  e.stopPropagation();
+  const h=document.createElement('div');
+  h.textContent='💗';
+  h.style.position='absolute';
+  h.style.left=e.pageX+'px';
+  h.style.top=e.pageY+'px';
+  h.style.transform='translate(-50%,-50%)';
+  document.body.appendChild(h);
+  h.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-70%)'}],{duration:900});
+  setTimeout(()=>h.remove(),900);
+});
+
+/* trail */
+setInterval(()=>{
+  const r=rocket.getBoundingClientRect();
+  const t=document.createElement('div');
+  t.className='trail';
+  t.style.left=r.left+r.width/2+'px';
+  t.style.top=r.top+r.height/2+'px';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1200);
+},280);
+</script>
+
+</body>
+</html>
